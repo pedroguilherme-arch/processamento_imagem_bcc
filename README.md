@@ -1,77 +1,72 @@
-# Prova de Processamento de Imagem — Guia de Execução no Google Colab
+# Processamento de Imagem — BCC
 
-## Estrutura do projeto
+Repositório da prova de Processamento de Imagem contendo 20 exercícios resolvidos com OpenCV, NumPy e Matplotlib.
+
+## Abrir no Google Colab
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pedroguilherme-arch/processamento_imagem_bcc/blob/master/prova_processamento_imagem.ipynb)
+
+> Clique no botão acima para abrir o notebook diretamente no Colab. Nenhuma configuração local é necessária.
+
+## Estrutura do Repositório
 
 ```
-/
-├── imgs/                        # Imagens utilizadas na prova (img_1.jpeg ... img_12.jpeg)
-├── prova_processamento_imagem.ipynb
-└── requirements.txt
+├── imgs/                              # Imagens de autoria própria (img_1.jpeg ... img_12.jpeg)
+├── prova_processamento_imagem.ipynb   # Notebook com os 20 exercícios resolvidos
+├── instrucao.md                       # Enunciado da prova
+├── requirements.txt                   # Dependências do projeto
+└── README.md
 ```
 
----
+## Instalação das Bibliotecas
 
-## Passo a passo
-
-### 1. Abrir o notebook no Colab
-
-Acesse [https://colab.research.google.com](https://colab.research.google.com), clique em **Arquivo > Fazer upload de notebook** e selecione o arquivo `prova_processamento_imagem.ipynb`.
-
----
-
-### 2. Executar a célula de setup
-
-A primeira célula instala e valida todas as dependências automaticamente:
-
-- `opencv-python-headless`
-- `numpy`
-- `matplotlib`
-- `scikit-image`
-- `Pillow`
-- `scipy`
-
-Ao final você verá a versão de cada biblioteca e a mensagem `Ambiente pronto!`.
-
-> Se aparecer algum erro nessa etapa, vá em **Ambiente de execução > Reiniciar sessão** e execute a célula novamente.
-
----
-
-### 3. Fazer upload das imagens
-
-A segunda célula abre um seletor de arquivos. Selecione **todos os arquivos** da pasta `imgs/` do seu computador (`img_1.jpeg` até `img_12.jpeg`).
-
-Aguarde o upload completo. Você verá `[OK] imgs/img_X.jpeg` para cada arquivo e ao final o total de imagens disponíveis.
-
-> Selecione todos os arquivos de uma vez (Ctrl+A ou Cmd+A na janela de seleção) para agilizar.
-
----
-
-### 4. Visualizar as imagens
-
-A terceira célula lê todos os arquivos da pasta `imgs/` e exibe em grade com 4 colunas. Confirme que todas as 12 imagens aparecem corretamente antes de começar.
-
----
-
-### 5. Escrever e executar seu código
-
-A partir daqui o ambiente está pronto. Todas as bibliotecas já estão importadas e as imagens estão em `imgs/`. Para carregar uma imagem no seu código:
-
-```python
-import cv2
-
-img = cv2.imread('imgs/img_1.jpeg')
-img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+```bash
+pip install opencv-python numpy matplotlib scikit-image Pillow scipy
 ```
 
----
+No Google Colab as dependências são instaladas automaticamente pela primeira célula do notebook.
 
-## Observações importantes
+## Como Executar no Google Colab
 
-- O Colab **reinicia o ambiente após ~90 min de inatividade**. Se isso acontecer, execute as células de setup e upload novamente.
-- Não feche a aba durante o upload das imagens.
-- O `opencv-python-headless` é a versão correta para ambientes sem interface gráfica como o Colab. Não instale `opencv-python`.
-- Para exibir imagens com `cv2`, sempre converta de BGR para RGB antes de usar `matplotlib`:
-  ```python
-  img_rgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-  plt.imshow(img_rgb)
-  ```
+1. Clique no botão "Open in Colab" acima (ou faça upload manual do `.ipynb`)
+2. Execute a primeira célula — ela clona este repositório via `!git clone` e disponibiliza todas as imagens da pasta `imgs/` automaticamente
+3. Execute a segunda célula — instala e valida todas as dependências
+4. Execute as demais células em sequência
+
+As imagens são importadas diretamente do GitHub para o ambiente do Colab. Nenhum upload manual ou caminho local é necessário.
+
+## Dependências
+
+| Biblioteca | Uso |
+|---|---|
+| `opencv-python-headless` | Processamento de imagem (leitura, filtros, transformações) |
+| `numpy` | Manipulação de arrays e operações numéricas |
+| `matplotlib` | Visualização e plotagem de imagens e histogramas |
+| `scikit-image` | Funções complementares de processamento |
+| `Pillow` | Suporte a formatos de imagem |
+| `scipy` | Operações de filtragem e morfologia |
+
+## Exercícios
+
+| # | Descrição | Pts |
+|---|---|---|
+| 1 | Carregar imagem colorida e exibir com correção BGR → RGB | 0,15 |
+| 2 | Imprimir shape, size e dtype | 0,15 |
+| 3 | Salvar cópia em formato diferente | 0,15 |
+| 4 | Acessar pixel central e exibir R, G, B | 0,15 |
+| 5 | Modificar região 100×100 com cor sólida | 0,15 |
+| 6 | Recorte (ROI) de detalhe da foto | 0,15 |
+| 7 | Separar canais B, G e R | 0,15 |
+| 8 | Exibir canal Verde isoladamente | 0,15 |
+| 9 | Merge com troca de R e B | 0,15 |
+| 10 | Converter para tons de cinza | 0,15 |
+| 11 | Converter para HSV e extrair Saturação | 0,15 |
+| 12 | Aumentar brilho com cv2.add | 0,15 |
+| 13 | Mesclar duas fotos com addWeighted | 0,15 |
+| 14 | Negativo fotográfico | 0,15 |
+| 15 | Máscara binária circular | 0,15 |
+| 16 | Reduzir imagem para 30% | 0,15 |
+| 17 | Calcular valores do histograma | 0,15 |
+| 18 | Plotar histograma por canal de cor | 0,15 |
+| 19 | Equalização de histograma | 0,15 |
+| 20 | Threshold binário | 0,15 |
